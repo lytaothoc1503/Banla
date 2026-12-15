@@ -123,6 +123,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
   <script src="vendor/html2canvas.min.js"></script>
+  <script src="banla-guest.js"></script>
   <script src="phieu.js"></script>
   <script>
     (async function () {
@@ -156,6 +157,15 @@
       const upperCode = cleanCode.toUpperCase();
       const isDemoMode = urlParams.get('demo') === '1';
 
+      const live=['banlaboutiquedalat.com','www.banlaboutiquedalat.com'].includes(location.hostname) && /^BL[A-Z0-9]{6}$/.test(upperCode);
+      if(live){
+        try {
+          foundBooking=await window.BanlaGuest.status(upperCode);
+        }catch{
+          contentEl.textContent='Mở phiếu trên trình duyệt đã đặt phòng hoặc liên hệ lễ tân để nhận phiếu.';
+          return;
+        }
+      } else {
       // 1. Đọc tạm từ LocalStorage (nếu vừa tạo trên cùng trình duyệt / GitHub Pages)
       try {
         const localRaw = localStorage.getItem('BANLA_BOOKINGS_STORE');
@@ -241,6 +251,7 @@
         foundBooking = defaultSamples.find(b => b.booking_code.toLowerCase() === cleanCode);
       }
 
+      }
       if (!foundBooking) {
         contentEl.innerHTML = `
           <div class="error-state">
@@ -253,6 +264,12 @@
 
       const displayCode = foundBooking.booking_code || foundBooking.id || code;
       contentEl.innerHTML = window.BanlaSlip(foundBooking);
+      if(live && foundBooking.payment_status==='pending'){
+        const box=document.createElement('section');
+        box.className='no-print';box.style.cssText='background:white;padding:20px;max-width:680px;margin:16px auto;color:#183d39';
+        contentEl.before(box);
+        window.BanlaGuest.attach(box,upperCode);
+      }
       actionEl.style.display = 'flex';
       hintEl.style.display = 'block';
       document.title = 'Phiếu xác nhận #' + displayCode + ' | Banla Boutique Hotel Đà Lạt';

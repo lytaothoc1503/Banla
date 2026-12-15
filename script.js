@@ -281,7 +281,7 @@ document.querySelectorAll('form.booking-form').forEach((form) => {
       `}
       <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.15); font-size: 11.5px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
         <span>📸</span>
-        <span>Sau khi quét VietQR, <strong>hãy gửi biên lai qua Facebook Banla</strong> để được Lễ tân đối soát CSDL & cấp mã PIN Smart-Lock chính thức.</span>
+        <span>Sau khi quét VietQR, <strong>hãy tải ảnh biên lai lên để lễ tân đối chiếu</strong> để được Lễ tân đối soát CSDL & cấp mã PIN Smart-Lock chính thức.</span>
       </div>
     `;
   }
@@ -342,6 +342,16 @@ document.querySelectorAll('form.booking-form').forEach((form) => {
     }
     let finalId = generatedCode;
 
+    if (['banlaboutiquedalat.com','www.banlaboutiquedalat.com'].includes(location.hostname)) {
+      try {
+        if(!window.BanlaPayment||!window.BanlaGuest) throw Error('missing module');
+        finalId=await window.BanlaGuest.request(data,paymentOption,depositAmount);
+      } catch {
+        if(btn){btn.disabled=false;btn.textContent=originalText}
+        alert('Không thể xác nhận yêu cầu. Kiểm tra thông tin, sức chứa và ngày ở (1–30 đêm). Không chuyển khoản khi chưa có mã đơn. Nếu vẫn lỗi hãy liên hệ lễ tân.');
+        return;
+      }
+    } else {
     // Try Express API first if running on Node server, otherwise fallback seamlessly on GitHub Pages
     try {
       const controller = new AbortController();
@@ -400,6 +410,7 @@ document.querySelectorAll('form.booking-form').forEach((form) => {
 
     saveBookingToLocalStore(bookingRecord);
     await saveBookingToSupabase(bookingRecord);
+    }
 
     if (btn) {
       btn.textContent = originalText;
@@ -807,7 +818,7 @@ if ('serviceWorker' in navigator) {
     const statusText = isConfirmed ? 'Đã duyệt & Xác nhận' : 'Đang xử lý (Chờ xác nhận)';
     const isPaid = b.paymentStatus === 'PAID' || b.payment_status === 'paid';
     const paymentBadge = isPaid
-      ? '<span class="lookup-badge badge-confirmed" style="margin-left: 6px;">Đã thanh toán</span>'
+      ? '<span class="lookup-badge badge-confirmed" style="margin-left: 6px;">' + (b.payment_option==='deposit_50'?'Đã cọc 50%':'Đã thanh toán') + '</span>'
       : '<span class="lookup-badge badge-pending" style="margin-left: 6px;">Chờ thanh toán</span>';
 
     const code = b.id || b.booking_code;
@@ -854,6 +865,16 @@ if ('serviceWorker' in navigator) {
     resultDiv.className = 'lookup-result show';
     resultDiv.innerHTML = '<p style="color: var(--muted);">Đang tìm kiếm thông tin...</p>';
 
+    if(window.BanlaGuest && /^BL[A-Z0-9]{6}$/i.test(id)){
+      try{
+        const code=id.toUpperCase();
+        const b=await window.BanlaGuest.lookup(code,contact);
+        if(b)renderBookingLookupResult(b);
+        else resultDiv.textContent='Không tìm thấy đơn khớp thông tin.';
+      } catch { resultDiv.textContent='Không kết nối được hệ thống. Vui lòng thử lại.' }
+      finally {submitBtn.textContent=origText;submitBtn.disabled=false}
+      return;
+    }
     // 1. Check LocalStorage first (instant on GitHub Pages)
     const localMatch = findInLocalStore(id, contact);
     if (localMatch) {

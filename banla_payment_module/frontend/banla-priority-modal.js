@@ -346,17 +346,17 @@
               <div id="banlaBankList" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;max-height:165px;overflow-y:auto;"></div>
             </div>
 
-            <!-- BƯỚC QUAN TRỌNG: GỬI BIÊN LAI QUA FB ĐỂ ĐỐI SOÁT CSDL -->
+            <div id="banlaProof" style="margin:16px 0;color:white;font-size:14px;line-height:1.5;text-align:left"></div>
             <div style="margin-top:12px;background:linear-gradient(135deg, rgba(24,119,242,0.22) 0%, rgba(212,175,55,0.12) 100%);border:1.5px solid #1877F2;border-radius:12px;padding:12px;text-align:left;">
               <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
                 <span style="font-size:15px;">📸</span>
                 <strong style="color:#60A5FA;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">QUY TRÌNH XÁC THỰC THANH TOÁN:</strong>
               </div>
               <p style="margin:0 0 8px;font-size:12px;color:#F1F5F9;line-height:1.45;">
-                Sau khi chuyển khoản VietQR, quý khách vui lòng <strong>chụp ảnh biên lai giao dịch thành công và gửi qua Facebook Banla</strong>. Đội ngũ Lễ tân sẽ đối soát trên CSDL ngân hàng, duyệt đơn và xuất <strong>Phiếu xác nhận dịch vụ có Dấu Đỏ chính thức cùng Mã PIN Smart-Lock</strong>.
+                Chỉ chuyển khoản sau khi lễ tân xác nhận còn phòng. Nếu không tải được ảnh, vui lòng liên hệ Banla.
               </p>
               <a href="https://www.facebook.com/Banlaboutiquedalat/" target="_blank" rel="noopener" class="banla-fb-btn" style="width:100%;padding:9px;font-size:12.5px;box-sizing:border-box;font-weight:700;">
-                👉 Gửi biên lai qua Facebook để xác nhận chính thức
+                Liên hệ Banla qua Facebook
               </a>
             </div>
 
@@ -378,7 +378,7 @@
                 Giao dịch của bạn đã được ghi nhận trên cơ sở dữ liệu. Bây giờ bạn có thể mở và in <strong>Phiếu xác nhận dịch vụ chính thức có Con Dấu Đỏ</strong> của Banla Boutique Hotel.
               </p>
               <a href="${slipUrl}" target="_blank" class="banla-gold-btn" style="padding:12px;font-size:13.5px;text-align:center;text-decoration:none;display:block;font-weight:700;">
-                🏆 Xem & In Phiếu Xác Nhận Dấu Đỏ & Mã Smart-Lock PIN
+                Xem và in phiếu xác nhận
               </a>
             </div>
           `}
@@ -386,6 +386,7 @@
       `;
 
       if (!isPaid) {
+        window.BanlaGuest?.attach(modal.querySelector('#banlaProof'),bookingId);
         renderBanks(VN_BANKS);
         modal.querySelectorAll('[data-card-provider]').forEach((btn) => {
           btn.addEventListener('click', () => startCard(btn.getAttribute('data-card-provider')));
@@ -402,7 +403,16 @@
 
     // Bắt đầu lắng nghe / polling CSDL thời gian thực
     pollInterval = setInterval(async () => {
-      const verified = await checkRealtimeStatus(bookingId, currentSession.guestPhone);
+      if(!currentSession||token!==renderToken)return;
+      let verified;
+      if(window.BanlaGuest?.ticket(bookingId)){
+        try{
+          const row=await window.BanlaGuest.status(bookingId);
+          if(!currentSession||token!==renderToken||currentSession.bookingId!==bookingId)return;
+          modal.querySelector('#banlaProof')?.updateProof?.(row.proof);
+          verified=serverSaysPaid(row)?row:null;
+        }catch{return}
+      }else verified = await checkRealtimeStatus(bookingId, currentSession.guestPhone);
       if (verified) {
         stopPolling();
         currentSession.isVerifiedPaid = true;
@@ -411,7 +421,7 @@
           currentSession.onSuccess(verified);
         }
       }
-    }, 2500);
+    }, window.BanlaGuest ? 15000 : 2500);
   }
 
   function paymentPayload(provider) {
