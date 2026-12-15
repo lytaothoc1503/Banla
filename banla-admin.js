@@ -16,7 +16,7 @@
     return res.status === 204 ? null : res.json();
   }
   const desk=(op,d={})=>post('/rest/v1/rpc/banla_desk',{op,d},token);
-  let setup=false,review=null;
+  let review=null;
   const modal=el('review');
   function clearReview() {
     review=null;
@@ -55,27 +55,9 @@
   }
   el('decision').onsubmit=e=>{e.preventDefault();decide('approve')};
   el('reject').onclick=()=>decide('reject');
-  el('back').onclick=()=>logout();
-  el('unlock').onsubmit=async e=>{
-    e.preventDefault();
-    const current=version,pin=el('pin').value;
-    if(setup&&pin!==el('again').value){el('notice').textContent='Hai lần nhập PIN chưa khớp.';return}
-    el('unlock').reset();el('continue').disabled=true;
-    try {
-      const result=await desk(setup?'setup':'login',{pin});
-      if(current!==version)return;
-      if(result!=='ok'){el('notice').textContent=result==='blocked'?'Đã khóa PIN tạm thời. Thử lại sau 15 phút.':'PIN chưa đúng. Sau 5 lần sai, tài khoản sẽ khóa PIN 15 phút.';return}
-      el('unlock').hidden=true;await refresh();
-    }catch{if(current===version)logout('Vui lòng đăng nhập lại để kiểm tra PIN.')}
-    finally{el('continue').disabled=false}
-  };
-
-
   function logout(message = '') {
     ++version;
     clearReview();
-    el('unlock').reset();
-    el('unlock').hidden=true;
     if (token) post('/auth/v1/logout?scope=local', {}, token).catch(()=>{});
     token = null;
     clearTimeout(timer);
@@ -143,21 +125,15 @@
     el('submit').disabled = true;
     el('notice').textContent = 'Đang kết nối…';
     try {
-      const auth = await post('/auth/v1/token?grant_type=password',{email:el('email').value.trim(),password:el('password').value});
+      const auth = await post('/functions/v1/banla-signin',{username:el('username').value.trim(),password:el('password').value});
       if (current !== version) return;
       if (!auth.access_token) throw new Error();
       token = auth.access_token;
       el('password').value = '';
       timer = setTimeout(()=>logout('Phiên đã hết hạn.'),Math.min(auth.expires_in,1800)*1000);
-      const mode=await desk('mode');
-      if(current!==version)return;
-      setup=mode.setup;
-      el('pinTitle').textContent=setup?'Đặt PIN quản trị':'Nhập PIN quản trị';
-      el('repeat').hidden=!setup;el('again').required=setup;
-      el('login').hidden=true;el('unlock').hidden=false;
-      el('notice').textContent='';el('pin').focus();
+      await refresh();
     } catch (e) {
-      if (current === version) logout(e.message==='403'?'Tài khoản chưa được cấp quyền.':e.message==='400'?'Kiểm tra lại email và mật khẩu.':'Không thể đăng nhập. Vui lòng thử lại.');
+      if (current === version) logout(e.message==='429'?'Thử lại sau ít phút.':e.message==='403'?'Tài khoản chưa được cấp quyền.':e.message==='400'?'Kiểm tra lại tên đăng nhập và mật khẩu.':'Không thể đăng nhập. Vui lòng thử lại.');
     }
   };
   el('search').oninput = el('status').onchange = render;
