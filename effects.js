@@ -7,11 +7,11 @@
   'use strict';
 
   var SCENES = [
-    { num: '01', label: 'Élite Attic', src: 'images/elite.jpg' },
-    { num: '02', label: 'Banla Về Đêm', src: 'images/banla-exterior.jpg' },
-    { num: '03', label: 'The Roof Wine', src: 'images/banla-rooftop.jpg' },
-    { num: '04', label: 'Sảnh Thông Tầng', src: 'images/banla-lobby.jpg' },
-    { num: '05', label: 'Ẩm Thực Sáng', src: 'images/banla-breakfast.jpg' }
+    { num: '01', label: 'Élite Attic', src: 'images/elite.webp' },
+    { num: '02', label: 'Banla Về Đêm', src: 'images/banla-exterior.webp' },
+    { num: '03', label: 'The Roof Wine', src: 'images/banla-rooftop.webp' },
+    { num: '04', label: 'Sảnh Thông Tầng', src: 'images/banla-lobby.webp' },
+    { num: '05', label: 'Ẩm Thực Sáng', src: 'images/banla-breakfast.webp' }
   ];
 
   var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -350,6 +350,7 @@
     var layers = [];
     var buttons = [];
     var currentIndex = 0;
+    var sceneRequest = 0;
     var timer = null;
     var INTERVAL_MS = 7500;
 
@@ -357,7 +358,7 @@
       var layer = document.createElement('div');
       layer.className = 'fx-kb' + (idx === 0 ? ' is-active' : '');
       layer.setAttribute('aria-hidden', 'true');
-      layer.style.backgroundImage = 'url("' + scene.src + '")';
+      if (idx === 0) layer.style.backgroundImage = 'url("' + scene.src + '")';
       media.appendChild(layer);
       layers.push(layer);
     });
@@ -371,7 +372,26 @@
     pillsWrap.className = 'fx-scene-pills';
 
     function activateScene(index, resetTimer) {
-      currentIndex = (index + SCENES.length) % SCENES.length;
+      var nextIndex = (index + SCENES.length) % SCENES.length;
+      var request = ++sceneRequest;
+      if (resetTimer) startAutoCycle();
+
+      if (layers[nextIndex].style.backgroundImage) {
+        showScene(nextIndex);
+        return;
+      }
+
+      var image = new Image();
+      image.onload = function () {
+        if (request !== sceneRequest) return;
+        layers[nextIndex].style.backgroundImage = 'url("' + image.src + '")';
+        showScene(nextIndex);
+      };
+      image.src = SCENES[nextIndex].src;
+    }
+
+    function showScene(index) {
+      currentIndex = index;
       omniState.sceneIndex = currentIndex;
 
       layers.forEach(function (layer, i) {
@@ -391,10 +411,6 @@
           prog.style.animation = '';
         }
       });
-
-      if (resetTimer) {
-        startAutoCycle();
-      }
     }
 
     function startAutoCycle() {

@@ -94,13 +94,14 @@
      "potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://banlaboutiquedalat.com/listing.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}
   ]}
   </script>
+  <link rel="preload" as="image" href="images/elite.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
+  <link rel="preload" as="image" href="https://cf.bstatic.com/xdata/images/hotel/max1024x768/799516698.jpg?k=e622d604489f208df93a12eaa461591deac04d0df914ce3a01b9a55f5d29e718&amp;o=" media="(prefers-reduced-motion: reduce)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="effects.css">
   <link rel="stylesheet" href="banla-concierge.css">
-  <link rel="preload" href="https://cf.bstatic.com/xdata/images/hotel/max1024x768/799516698.jpg" as="image">
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung</a>
@@ -130,7 +131,10 @@
     <!-- 1. HERO SECTION (#home) -->
     <section id="home" class="hero">
       <div class="hero-media" aria-hidden="true">
-        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/799516698.jpg?k=e622d604489f208df93a12eaa461591deac04d0df914ce3a01b9a55f5d29e718&o=" alt="Banla Boutique Hotel Đà Lạt — mặt tiền terracotta và The Roof" alt="" width="1500" height="2000">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" srcset="images/elite.webp" type="image/webp">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/799516698.jpg?k=e622d604489f208df93a12eaa461591deac04d0df914ce3a01b9a55f5d29e718&amp;o=" alt="" fetchpriority="high">
+        </picture>
       </div>
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="hero-content">
@@ -160,7 +164,10 @@
             <p class="pull">Banla không chỉ là nơi nghỉ chân, mà là điểm tựa ấm áp trong hành trình khám phá Đà Lạt của bạn.</p>
           </div>
           <div class="story-aside reveal">
-            <img src="images/signature.jpg" alt="Banla Boutique Hotel – Banla Signature tại Đà Lạt" width="1500" height="2000" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="images/signature-600w.webp 600w, images/signature-900w.webp 900w, images/signature.webp 1500w" sizes="(max-width: 960px) calc(100vw - 48px), 450px">
+              <img src="images/signature.jpg" alt="Banla Boutique Hotel – Banla Signature tại Đà Lạt" width="1500" height="2000" loading="lazy" decoding="async">
+            </picture>
           </div>
         </div>
       </div>
@@ -178,10 +185,7 @@
           <div class="room-slider-track">
             <article class="room-slide active">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/elite.webp" type="image/webp">
-                  <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/799516698.jpg?k=e622d604489f208df93a12eaa461591deac04d0df914ce3a01b9a55f5d29e718&o=" alt="Banla Boutique Hotel Đà Lạt — mặt tiền terracotta và The Roof" width="1500" height="2000" alt="Banla Boutique Hotel – Élite Room tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/elite.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Élite Room tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Élite Room</h3>
@@ -195,10 +199,7 @@
             </article>
             <article class="room-slide">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/signature.webp" type="image/webp">
-                  <img src="images/signature.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Banla Signature tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/signature.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Banla Signature tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Banla Signature</h3>
@@ -212,10 +213,7 @@
             </article>
             <article class="room-slide">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/highland.webp" type="image/webp">
-                  <img src="images/highland.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Highland Room tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/highland.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Highland Room tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Highland Room</h3>
@@ -229,10 +227,7 @@
             </article>
             <article class="room-slide">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/connecting.webp" type="image/webp">
-                  <img src="images/connecting.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Connecting Room tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/connecting.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Connecting Room tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Connecting Room</h3>
@@ -246,10 +241,7 @@
             </article>
             <article class="room-slide">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/twin.webp" type="image/webp">
-                  <img src="images/twin.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Twin tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/twin.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Twin tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Deluxe Twin</h3>
@@ -263,10 +255,7 @@
             </article>
             <article class="room-slide">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/suite.webp" type="image/webp">
-                  <img src="images/suite.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Original Suite tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/suite.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Original Suite tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Original Suite</h3>
@@ -280,10 +269,7 @@
             </article>
             <article class="room-slide">
               <div class="room-slide-visual">
-                <picture>
-                  <source srcset="images/balcony.webp" type="image/webp">
-                  <img src="images/balcony.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Balcony tại Đà Lạt" decoding="async" loading="lazy">
-                </picture>
+                <img src="images/balcony.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Balcony tại Đà Lạt" decoding="async" loading="lazy">
               </div>
               <div class="room-slide-info">
                 <h3>Deluxe Balcony</h3>
@@ -377,18 +363,18 @@
           <p class="section-lead">Trải nghiệm thị giác trọn vẹn từ kiến trúc mặt tiền, sảnh thông tầng, nhà hàng bữa sáng, tầng thượng The Roof đến các căn phòng gỗ ấm.</p>
         </div>
         <div class="gallery-strip reveal">
-          <button type="button" class="gallery-item g1"><picture><source srcset="images/elite.webp" type="image/webp"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/799516698.jpg?k=e622d604489f208df93a12eaa461591deac04d0df914ce3a01b9a55f5d29e718&o=" alt="Banla Boutique Hotel Đà Lạt — mặt tiền terracotta và The Roof" width="1500" height="2000" alt="Banla Boutique Hotel – Élite Room tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Élite Room · Phòng gác mái</span></button>
-          <button type="button" class="gallery-item g2"><picture><source srcset="images/signature.webp" type="image/webp"><img src="images/signature.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Banla Signature tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Banla Signature</span></button>
-          <button type="button" class="gallery-item g3"><picture><source srcset="images/suite.webp" type="image/webp"><img src="images/suite.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Original Suite tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Original Suite</span></button>
-          <button type="button" class="gallery-item g4"><picture><source srcset="images/balcony.webp" type="image/webp"><img src="images/balcony.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Balcony tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Deluxe Balcony</span></button>
-          <button type="button" class="gallery-item g5"><picture><source srcset="images/connecting.webp" type="image/webp"><img src="images/connecting.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Connecting Room tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Connecting Room · Gia đình</span></button>
-          <button type="button" class="gallery-item g6"><picture><source srcset="images/twin.webp" type="image/webp"><img src="images/twin.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Twin tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Deluxe Twin</span></button>
+          <button type="button" class="gallery-item g1"><img src="images/elite.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Élite Room tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Élite Room · Phòng gác mái</span></button>
+          <button type="button" class="gallery-item g2"><img src="images/signature.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Banla Signature tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Banla Signature</span></button>
+          <button type="button" class="gallery-item g3"><img src="images/suite.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Original Suite tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Original Suite</span></button>
+          <button type="button" class="gallery-item g4"><img src="images/balcony.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Balcony tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Deluxe Balcony</span></button>
+          <button type="button" class="gallery-item g5"><img src="images/connecting.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Connecting Room tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Connecting Room · Gia đình</span></button>
+          <button type="button" class="gallery-item g6"><img src="images/twin.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Deluxe Twin tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Deluxe Twin</span></button>
           <button type="button" class="gallery-item g7"><img src="images/banla-rooftop.jpg" width="1200" height="900" alt="The Roof by Banla – Góc thưởng thức rượu vang, đọc sách và ngắm rừng thông Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">The Roof · Wine &amp; Chill</span></button>
           <button type="button" class="gallery-item g8"><img src="images/banla-breakfast.jpg" width="1200" height="900" alt="Nhà hàng Banla Boutique Hotel – Tiệc buffet sáng ấm cúng với bánh ngọt và trái cây Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Nhà hàng · Ẩm thực sáng</span></button>
           <button type="button" class="gallery-item g9"><img src="images/banla-lobby.jpg" width="900" height="1200" alt="Sảnh thông tầng Banla Boutique Hotel – Khoảnh khắc check-in thực tế của du khách" decoding="async" loading="lazy"><span class="gallery-badge">Sảnh thông tầng · Check-in</span></button>
           <button type="button" class="gallery-item g10"><img src="images/banla-reception.jpg" width="1200" height="900" alt="Quầy lễ tân và Café Bar với biểu tượng chiếc Bàn Là đồng tại Banla Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Quầy Lễ tân · Bàn Là đồng</span></button>
-          <button type="button" class="gallery-item g11"><img src="images/banla-exterior.jpg" width="1200" height="1200" alt="Kiến trúc mặt tiền Banla Boutique Hotel Đà Lạt lung linh ánh đèn vàng về đêm" decoding="async" loading="lazy"><span class="gallery-badge">Mặt tiền Banla về đêm</span></button>
-          <button type="button" class="gallery-item g12"><picture><source srcset="images/highland.webp" type="image/webp"><img src="images/highland.jpg" width="1500" height="2000" alt="Banla Boutique Hotel – Highland Room trần gỗ thông ấm áp tại Đà Lạt" decoding="async" loading="lazy"></picture><span class="gallery-badge">Highland Room</span></button>
+          <button type="button" class="gallery-item g11"><img src="images/banla-exterior.webp" width="1200" height="1200" alt="Kiến trúc mặt tiền Banla Boutique Hotel Đà Lạt lung linh ánh đèn vàng về đêm" decoding="async" loading="lazy"><span class="gallery-badge">Mặt tiền Banla về đêm</span></button>
+          <button type="button" class="gallery-item g12"><img src="images/highland.webp" width="1500" height="2000" alt="Banla Boutique Hotel – Highland Room trần gỗ thông ấm áp tại Đà Lạt" decoding="async" loading="lazy"><span class="gallery-badge">Highland Room</span></button>
         </div>
       </div>
     </section>
@@ -911,9 +897,9 @@
     </div>
   </div>
 
-  <script src="vendor/anime.umd.min.js"></script>
-  <script src="banla_payment_module/frontend/banla-priority-modal.js"></script>
-  <script src="script.js"></script>
+  <script src="vendor/anime.umd.min.js" defer></script>
+  <script src="banla_payment_module/frontend/banla-priority-modal.js" defer></script>
+  <script src="script.js" defer></script>
   <script src="effects.js" defer></script>
   <script src="banla-config.js" defer></script>
   <script src="banla-concierge-knowledge.js" defer></script>
