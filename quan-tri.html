@@ -15,20 +15,16 @@ input,select,button{padding:13px 16px;border:1px solid #bbcfcd;border-radius:10p
 form input,form button{display:block;width:100%;margin:6px 0 18px}button{background:#12545c;color:white;cursor:pointer;border:0;font-weight:600}
 button:disabled{opacity:.65}header,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{background:#104852;color:white;padding:22px 28px;border-radius:18px;justify-content:space-between}header button{background:#fff;color:#104852}
 .bar{margin:18px 0}.bar>*{flex:auto}article{font-size:14px}b{display:block;font-size:25px}section{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:13px;border-bottom:1px solid #dae8e6}th{background:#f5f8f7}p{color:#496469}#notice{color:#9c3619;text-align:center}a{color:inherit}
-dialog{width:min(620px,94vw);border:0;border-radius:18px;color:inherit;max-height:90vh;padding:24px}dialog::backdrop{background:#09282ed9}dialog form{margin:12px 0;padding:0;border:0;width:100%;box-shadow:none}dialog img{width:100%;height:auto}#reject,#back,#dismiss{background:#edf3f3;color:#174549}#feedback{color:#962e1c}button[disabled]{opacity:.55}td button{padding:7px 12px}td:last-child{position:sticky;right:0;background:white}
+dialog{width:min(620px,94vw);border:0;border-radius:18px;color:inherit;max-height:90vh;padding:24px}dialog::backdrop{background:#09282ed9}dialog form{margin:12px 0;padding:0;border:0;width:100%;box-shadow:none}dialog img{width:100%;height:auto}#reject,#dismiss{background:#edf3f3;color:#174549}#feedback{color:#962e1c}button[disabled]{opacity:.55}td button{padding:7px 12px}td:last-child{position:sticky;right:0;background:white}
 </style>
 <main>
 <form id="login">
 <small>BANLA · BOUTIQUE HOTEL</small><h1>Đăng nhập quản trị</h1>
 <p>Quản lý đơn đặt phòng tại Đà Lạt</p>
-<label>Email quản trị<input id="email" type="email" autocomplete="username" required></label>
+<label>Tên đăng nhập<input id="username" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" required></label>
 <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
 <button id="submit">Đăng nhập</button><a href="/">Về trang chủ</a>
 </form>
-<form id="unlock" hidden><small>BANLA · BẢO MẬT</small><h1 id="pinTitle">Nhập PIN</h1>
-<label>PIN quản trị gồm 6 chữ số<input id="pin" required type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
-<label id="repeat">Nhập lại PIN<input id="again" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
-<button id="continue">Tiếp tục</button><button type="button" id="back">Quay lại</button></form>
 <dialog id="review" aria-labelledby="receiptTitle"><button id="dismiss" type="button">Đóng</button>
 <h2 id="receiptTitle"></h2><strong id="expected"></strong><img id="proof" alt="Biên lai của khách">
 <form id="decision"><p>Đối chiếu tài khoản nhận, mã đơn và số tiền trên sao kê ngân hàng. Kiểm tra phòng trống trước khi duyệt.</p>
@@ -44,4 +40,4 @@ dialog{width:min(620px,94vw);border:0;border-radius:18px;color:inherit;max-heigh
 <div class="bar"><input type="search" id="search" placeholder="Tìm tên khách, SĐT, mã đơn" aria-label="Tìm đơn"><select id="status" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option><option value="pending">Chờ xác nhận</option><option value="confirmed">Đã xác nhận</option><option value="completed">Hoàn thành</option><option value="cancelled">Đã hủy</option></select><button id="refresh">Làm mới</button></div>
 <section><table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Phòng</th><th>Nhận · Trả</th><th>Tổng tiền</th><th>Đã thu</th><th>Thanh toán</th><th>Đặt phòng</th><th>Biên lai</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Chưa có đơn trong Supabase Banla.</p></section>
 <p>Chỉ duyệt sau khi kiểm tra sao kê. Đơn đặt cọc vẫn còn khoản phải thu khi nhận phòng.</p></div>
-</main><script src="banla-admin.js?v=2"></script></html>
+</main><script src="banla-admin.js?v=3"></script></html>
