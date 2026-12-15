@@ -1,6 +1,6 @@
 // Banla Service Worker — network-first cho tài nguyên cùng domain, cache làm dự phòng khi offline.
 // Đổi CACHE mỗi khi muốn xoá sạch cache cũ trên máy khách.
-const CACHE = 'banla-v6';
+const CACHE = 'banla-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
-  if (/\/admin(?:\.html)?\/?$/i.test(url.pathname)) return;
+  if (/\/(?:admin|quan-tri)(?:\.html)?\/?$|\/banla-admin\.js$/i.test(url.pathname)) return;
 
   e.respondWith(
     fetch(req)
@@ -48,7 +48,7 @@ self.addEventListener('fetch', (e) => {
         const cache = await caches.open(CACHE);
         const cached = await cache.match(req);
         if (cached) return cached;
-        if (req.mode === 'navigate') {
+        if (req.mode === 'navigate' && /^(?:\/Banla)?\/(?:index\.html)?$/i.test(url.pathname)) {
           const home = await cache.match('./index.html');
           if (home) return home;
         }
