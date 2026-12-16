@@ -7,37 +7,700 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self'; connect-src https://ipjunkptyloqufbirgep.supabase.co; form-action 'none'; base-uri 'none'">
 <title>Đơn đặt phòng · Banla Boutique Đà Lạt</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#123d42;font:16px/1.55 system-ui,sans-serif}
-main{width:min(1220px,94%);margin:5vh auto}form,article,section{background:white;border:1px solid #d9e6e5;border-radius:18px;padding:24px}
-form{margin:10vh auto 0;width:min(430px,100%);padding:32px;box-shadow:0 16px 55px #1743430d}
-small{letter-spacing:2px;font-weight:700;color:#996335}h1{font:600 32px Georgia,serif;margin:12px 0}
-input,select,button{padding:13px 16px;border:1px solid #bbcfcd;border-radius:10px;font:inherit;max-width:100%;background:white;color:inherit}
-form input,form button{display:block;width:100%;margin:6px 0 18px}button{background:#12545c;color:white;cursor:pointer;border:0;font-weight:600}
-button:disabled{opacity:.65}header,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{background:#104852;color:white;padding:22px 28px;border-radius:18px;justify-content:space-between}header button{background:#fff;color:#104852}
-.bar{margin:18px 0}.bar>*{flex:auto}article{font-size:14px}b{display:block;font-size:25px}section{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:13px;border-bottom:1px solid #dae8e6}th{background:#f5f8f7}p{color:#496469}#notice{color:#9c3619;text-align:center}a{color:inherit}
-dialog{width:min(620px,94vw);border:0;border-radius:18px;color:inherit;max-height:90vh;padding:24px}dialog::backdrop{background:#09282ed9}dialog form{margin:12px 0;padding:0;border:0;width:100%;box-shadow:none}dialog img{width:100%;height:auto}#reject,#dismiss{background:#edf3f3;color:#174549}#feedback{color:#962e1c}button[disabled]{opacity:.55}td button{padding:7px 12px}td:last-child{position:sticky;right:0;background:white}
+:root{
+  --fog:#eef2f3;
+  --mist:#dfe6e8;
+  --mist-deep:#c5d0d4;
+  --paper:#f4f7f8;
+  --white:#ffffff;
+  --ink:#1a2428;
+  --ink-soft:#3d4a50;
+  --muted:#5c6b72;
+  --ember:#b8612e;
+  --ember-deep:#8f4520;
+  --ember-tint:#fdf3ec;
+  --brass:#c4894a;
+  --pine:#2a3f38;
+  --pine-dark:#1d2c27;
+  --line:rgba(26,36,40,0.1);
+  --success:#15803d;
+  --success-bg:#f0fdf4;
+  --warning:#b45309;
+  --warning-bg:#fffbeb;
+  --danger:#b91c1c;
+  --danger-bg:#fef2f2;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--fog);
+  color:var(--ink);
+  font:14px/1.55 var(--sans);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+
+/* Notice bar */
+#notice{
+  max-width:520px;
+  margin:14px auto 0;
+  padding:0 16px;
+  color:var(--danger);
+  font-size:13px;
+  font-weight:600;
+  text-align:center;
+}
+#notice:empty{display:none;margin:0}
+
+/* Login card */
+main{min-height:100vh}
+form#login{
+  margin:9vh auto 24px;
+  width:min(430px,calc(100% - 32px));
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:4px solid var(--ember);
+  border-radius:14px;
+  padding:32px 28px 26px;
+  box-shadow:0 20px 50px rgba(26,36,40,0.09);
+}
+.login-brand{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:600;
+  letter-spacing:0.28em;
+  color:var(--pine);
+  margin-bottom:4px;
+}
+form#login small{
+  display:block;
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--ember);
+  margin-bottom:14px;
+}
+form#login h1{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:500;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+form#login>p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+}
+input,select,button{
+  font:inherit;
+  max-width:100%;
+}
+input[type="text"],input[type="password"],input[type="search"],input[type="number"],select{
+  height:40px;
+  padding:0 12px;
+  border:1.5px solid var(--mist-deep);
+  border-radius:8px;
+  background:var(--white);
+  color:var(--ink);
+  font-size:13.5px;
+  transition:border-color 0.16s ease,box-shadow 0.16s ease;
+}
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--ember);
+  box-shadow:0 0 0 3px rgba(184,97,46,0.14);
+}
+form#login input{
+  display:block;
+  width:100%;
+  margin:6px 0 16px;
+}
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:40px;
+  padding:0 16px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:var(--ember);
+  color:var(--white);
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background 0.16s ease,border-color 0.16s ease,opacity 0.16s ease;
+}
+button:hover:not(:disabled){background:var(--ember-deep)}
+button:disabled{opacity:0.55;cursor:not-allowed}
+form#login button{
+  width:100%;
+  margin:4px 0 14px;
+}
+.login-back{
+  display:inline-block;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--pine);
+}
+.login-back:hover{color:var(--ember);text-decoration:underline}
+
+/* WDS App Shell */
+.app-shell{
+  display:grid;
+  grid-template-columns:236px minmax(0,1fr);
+  min-height:100vh;
+}
+.sidebar{
+  background:var(--pine);
+  color:rgba(255,255,255,0.88);
+  display:flex;
+  flex-direction:column;
+  padding:24px 16px 20px;
+}
+.sb-brand{
+  padding:4px 10px 18px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  margin-bottom:16px;
+}
+.sb-logo{
+  font-family:var(--display);
+  font-size:21px;
+  font-weight:500;
+  letter-spacing:0.28em;
+  color:var(--white);
+}
+.sb-sub{
+  font-size:11.5px;
+  color:rgba(255,255,255,0.65);
+  margin-top:3px;
+}
+.sb-section{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.48);
+  padding:8px 10px 6px;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:500;
+  color:rgba(255,255,255,0.8);
+  margin-bottom:4px;
+  transition:background 0.15s ease,color 0.15s ease;
+}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:var(--white)}
+.nav-item.active{
+  background:rgba(255,255,255,0.14);
+  color:var(--white);
+  font-weight:600;
+  box-shadow:inset 3px 0 0 var(--brass);
+}
+.sb-footer{
+  margin-top:auto;
+  padding:13px;
+  border-radius:10px;
+  background:var(--pine-dark);
+  border:1px solid rgba(255,255,255,0.09);
+}
+.sb-user{font-size:12.5px;font-weight:600;color:var(--white)}
+.sb-sec{font-size:11px;color:rgba(255,255,255,0.62);margin-top:2px}
+.status-live{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  font-size:11px;
+  color:#86efac;
+  font-weight:600;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#4ade80}
+
+/* Main Content */
+.page-main{
+  padding:24px 28px 36px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  min-width:0;
+}
+.page-header{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.crumb{
+  font-size:11.5px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.page-header h1{
+  font-family:var(--display);
+  font-size:25px;
+  font-weight:500;
+  color:var(--ink);
+  line-height:1.2;
+}
+.page-sub{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.header-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.btn-ghost{
+  background:var(--white);
+  color:var(--ink);
+  border-color:var(--mist-deep);
+}
+.btn-ghost:hover:not(:disabled){background:var(--paper);border-color:var(--pine)}
+#logout{
+  background:var(--white);
+  color:var(--danger);
+  border-color:rgba(185,28,28,0.28);
+}
+#logout:hover:not(:disabled){background:var(--danger-bg);border-color:var(--danger)}
+
+/* StatsWidget Row */
+.kpi-row{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.kpi-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px 18px;
+  box-shadow:0 2px 8px rgba(26,36,40,0.03);
+}
+.kpi-card.highlight{
+  background:var(--ember-tint);
+  border-color:rgba(184,97,46,0.34);
+}
+.kpi-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.kpi-card.highlight .kpi-top{color:var(--ember-deep)}
+.kpi-card b{
+  display:block;
+  font-family:var(--display);
+  font-size:25px;
+  font-weight:600;
+  color:var(--ink);
+  margin-top:6px;
+  font-variant-numeric:tabular-nums;
+}
+.kpi-card.highlight b{color:var(--ember-deep)}
+.kpi-note{
+  font-size:11.5px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.kpi-card.highlight .kpi-note{color:var(--ember-deep)}
+
+/* Table Card */
+.table-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 2px 10px rgba(26,36,40,0.035);
+  overflow:hidden;
+}
+.toolbar{
+  padding:14px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  background:var(--white);
+}
+.toolbar #search{
+  flex:1 1 260px;
+  background:var(--paper);
+}
+.toolbar #status{
+  flex:0 1 210px;
+}
+.toolbar #refresh{
+  height:40px;
+}
+.table-wrap{overflow-x:auto}
+table{
+  border-collapse:collapse;
+  width:100%;
+  white-space:nowrap;
+  text-align:left;
+  font-size:13px;
+}
+th{
+  background:var(--paper);
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+}
+td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  vertical-align:middle;
+}
+tbody tr:hover td{background:#fafcfd}
+tbody td:first-child{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-weight:700;
+  color:var(--pine);
+}
+td button{
+  height:32px;
+  padding:0 12px;
+  font-size:12px;
+  border-radius:6px;
+  background:var(--ember);
+  color:var(--white);
+}
+td button:hover:not(:disabled){background:var(--ember-deep)}
+td:last-child{
+  position:sticky;
+  right:0;
+  background:var(--white);
+  box-shadow:-6px 0 10px -8px rgba(26,36,40,0.16);
+}
+tbody tr:hover td:last-child{background:#fafcfd}
+#empty{
+  padding:32px 18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13.5px;
+}
+.helper-note{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border-radius:10px;
+  background:var(--warning-bg);
+  border:1px solid rgba(180,83,9,0.22);
+  border-left:3.5px solid var(--warning);
+  color:#78350f;
+  font-size:12.5px;
+}
+
+/* Receipt Review Dialog (Artboard 03 SidePanel Style) */
+dialog#review{
+  width:min(560px,94vw);
+  max-height:92vh;
+  margin:auto;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--white);
+  color:var(--ink);
+  box-shadow:0 24px 60px rgba(26,36,40,0.32);
+  overflow:hidden;
+}
+dialog#review::backdrop{
+  background:rgba(25,38,34,0.68);
+  backdrop-filter:blur(4px);
+}
+.dialog-head{
+  background:var(--pine);
+  color:var(--white);
+  padding:16px 20px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.dialog-head h2{
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:500;
+  color:var(--white);
+}
+.dialog-head strong{
+  display:block;
+  margin-top:3px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#f5d5b3;
+}
+#dismiss{
+  height:32px;
+  padding:0 12px;
+  font-size:12px;
+  background:rgba(255,255,255,0.14);
+  color:var(--white);
+  border-color:rgba(255,255,255,0.28);
+  flex-shrink:0;
+}
+#dismiss:hover:not(:disabled){background:rgba(255,255,255,0.24)}
+.dialog-body{
+  padding:18px 20px 20px;
+  overflow-y:auto;
+  max-height:calc(92vh - 76px);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.proof-frame{
+  background:var(--paper);
+  border:1.5px dashed var(--mist-deep);
+  border-radius:10px;
+  padding:10px;
+}
+dialog#review img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:7px;
+  background:var(--white);
+}
+form#decision{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+form#decision>p{
+  font-size:12.5px;
+  color:var(--ink-soft);
+  background:var(--fog);
+  padding:10px 12px;
+  border-radius:8px;
+  border-left:3px solid var(--pine);
+}
+form#decision label{display:flex;flex-direction:column;gap:5px}
+form#decision input[type="text"],form#decision input[type="number"],form#decision input:not([type]){width:100%}
+.check-banner{
+  flex-direction:row !important;
+  align-items:center;
+  gap:9px !important;
+  padding:10px 12px;
+  border-radius:8px;
+  background:var(--warning-bg);
+  border:1px solid rgba(180,83,9,0.22);
+  color:var(--ink);
+  font-weight:500;
+  cursor:pointer;
+}
+.check-banner input[type="checkbox"]{
+  width:16px;
+  height:16px;
+  accent-color:var(--ember);
+  flex-shrink:0;
+}
+.dialog-actions{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:4px;
+}
+#approve{width:100%}
+#reject{
+  width:100%;
+  background:var(--white);
+  color:var(--ink-soft);
+  border-color:var(--mist-deep);
+}
+#reject:hover:not(:disabled){background:var(--danger-bg);color:var(--danger);border-color:rgba(185,28,28,0.3)}
+#feedback{
+  color:var(--danger);
+  font-size:12.5px;
+  font-weight:600;
+}
+#feedback:empty{display:none}
+
+@media (max-width:1024px){
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{
+    padding:14px 18px;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .sb-brand{border-bottom:0;margin-bottom:0;padding:0}
+  .sb-section,.sb-footer{display:none}
+  .sb-nav{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-item{margin-bottom:0;padding:6px 10px}
+  .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .page-main{padding:16px}
+  .kpi-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
 </style>
 <main>
 <form id="login">
-<small>BANLA · BOUTIQUE HOTEL</small><h1>Đăng nhập quản trị</h1>
-<p>Quản lý đơn đặt phòng tại Đà Lạt</p>
-<label>Tên đăng nhập<input id="username" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" required></label>
-<label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
-<button id="submit">Đăng nhập</button><a href="/">Về trang chủ</a>
+  <div class="login-brand">BANLA</div>
+  <small>Boutique Hotel · Đà Lạt</small>
+  <h1>Đăng nhập quản trị</h1>
+  <p>Hệ thống quản lý đơn đặt phòng &amp; đối soát biên lai VietQR</p>
+  <label>Tên đăng nhập<input id="username" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" required></label>
+  <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
+  <button id="submit">Đăng nhập quản trị</button>
+  <a class="login-back" href="/">← Về trang chủ Banla</a>
 </form>
-<dialog id="review" aria-labelledby="receiptTitle"><button id="dismiss" type="button">Đóng</button>
-<h2 id="receiptTitle"></h2><strong id="expected"></strong><img id="proof" alt="Biên lai của khách">
-<form id="decision"><p>Đối chiếu tài khoản nhận, mã đơn và số tiền trên sao kê ngân hàng. Kiểm tra phòng trống trước khi duyệt.</p>
-<label>Mã giao dịch ngân hàng<input required id="reference" maxlength="80" minlength="4" autocomplete="off"></label>
-<label>Số tiền thực nhận (đồng)<input required type="number" id="amount" min="1" step="1"></label>
-<label><input type="checkbox" required style="display:inline;width:auto"> Đã kiểm tra sao kê và còn phòng</label>
-<button id="approve">Duyệt thanh toán và xác nhận phòng</button><button type="button" id="reject">Yêu cầu gửi lại ảnh</button></form>
-<div id="feedback" role="alert"></div></dialog>
+
+<dialog id="review" aria-labelledby="receiptTitle">
+  <div class="dialog-head">
+    <div>
+      <h2 id="receiptTitle"></h2>
+      <strong id="expected"></strong>
+    </div>
+    <button id="dismiss" type="button">Đóng</button>
+  </div>
+  <div class="dialog-body">
+    <div class="proof-frame">
+      <img id="proof" alt="Biên lai của khách">
+    </div>
+    <form id="decision">
+      <p>Đối chiếu tài khoản nhận, mã đơn và số tiền trên sao kê ngân hàng. Kiểm tra phòng trống trước khi duyệt.</p>
+      <label>Mã giao dịch ngân hàng<input required id="reference" maxlength="80" minlength="4" autocomplete="off" placeholder="VD: FT26350948120"></label>
+      <label>Số tiền thực nhận (đồng)<input required type="number" id="amount" min="1" step="1"></label>
+      <label class="check-banner"><input type="checkbox" required> Đã kiểm tra sao kê ngân hàng và xác nhận còn phòng</label>
+      <div class="dialog-actions">
+        <button id="approve">Duyệt thanh toán và xác nhận phòng</button>
+        <button type="button" id="reject">Yêu cầu gửi lại ảnh biên lai</button>
+      </div>
+    </form>
+    <div id="feedback" role="alert"></div>
+  </div>
+</dialog>
+
 <p role="alert" id="notice"></p>
+
 <div hidden id="panel">
-<header><div> BANLA / ĐÀ LẠT<h1>Đơn đặt phòng</h1></div><button id="logout">Đăng xuất</button></header>
-<div class="bar"><article>Tổng đơn<b id="total"></b></article><article>Chờ thanh toán<b id="pending"></b></article><article>Đã xác nhận<b id="confirmed"></b></article><article>Đã thu, trừ đơn hoàn tiền<b id="paid"></b></article></div>
-<div class="bar"><input type="search" id="search" placeholder="Tìm tên khách, SĐT, mã đơn" aria-label="Tìm đơn"><select id="status" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option><option value="pending">Chờ xác nhận</option><option value="confirmed">Đã xác nhận</option><option value="completed">Hoàn thành</option><option value="cancelled">Đã hủy</option></select><button id="refresh">Làm mới</button></div>
-<section><table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Phòng</th><th>Nhận · Trả</th><th>Tổng tiền</th><th>Đã thu</th><th>Thanh toán</th><th>Đặt phòng</th><th>Biên lai</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Chưa có đơn trong Supabase Banla.</p></section>
-<p>Chỉ duyệt sau khi kiểm tra sao kê. Đơn đặt cọc vẫn còn khoản phải thu khi nhận phòng.</p></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">BANLA</div>
+        <div class="sb-sub">Boutique Hotel · Đà Lạt</div>
+      </div>
+      <div class="sb-section">Vận hành</div>
+      <nav class="sb-nav" aria-label="Điều hướng quản trị">
+        <a class="nav-item active" href="#ordersSection"><span>Đơn đặt phòng &amp; VietQR</span></a>
+        <a class="nav-item" href="/"><span>Trang chủ khách sạn</span></a>
+      </nav>
+      <div class="sb-footer">
+        <div class="sb-user">Lễ tân Banla · Admin</div>
+        <div class="sb-sec">Phiên xác thực bảo mật</div>
+        <div class="status-live"><span class="live-dot"></span>Supabase schema: banla</div>
+      </div>
+    </aside>
+
+    <div class="page-main">
+      <header class="page-header">
+        <div>
+          <div class="crumb">Banla Admin / Quản trị lưu trú / Đối soát VietQR</div>
+          <h1>Đơn đặt phòng &amp; Đối soát VietQR</h1>
+          <p class="page-sub">Kiểm tra sao kê ngân hàng và phòng trống trước khi duyệt thanh toán &amp; xác nhận phòng.</p>
+        </div>
+        <div class="header-actions">
+          <button id="logout" type="button">Đăng xuất</button>
+        </div>
+      </header>
+
+      <div class="kpi-row">
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Tổng đơn</span><span>Tất cả</span></div>
+          <b id="total">0</b>
+          <div class="kpi-note">Đồng bộ trực tiếp từ Supabase</div>
+        </article>
+        <article class="kpi-card highlight">
+          <div class="kpi-top"><span>Chờ thanh toán</span><span>Ưu tiên</span></div>
+          <b id="pending">0</b>
+          <div class="kpi-note">Cần đối chiếu biên lai VietQR</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Đã xác nhận</span><span>Phòng</span></div>
+          <b id="confirmed">0</b>
+          <div class="kpi-note">Đã hoàn tất kiểm tra phòng trống</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Đã thu thực tế</span><span>VND</span></div>
+          <b id="paid">0 ₫</b>
+          <div class="kpi-note">Đã trừ các đơn hoàn tiền</div>
+        </article>
+      </div>
+
+      <section class="table-card" id="ordersSection">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Tìm tên khách, SĐT, mã đơn (BANLA_xxxx)..." aria-label="Tìm đơn">
+          <select id="status" aria-label="Trạng thái">
+            <option value="">Tất cả trạng thái</option>
+            <option value="pending">Chờ xác nhận</option>
+            <option value="confirmed">Đã xác nhận</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+          </select>
+          <button id="refresh" class="btn-ghost" type="button">↻ Làm mới</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Phòng</th>
+                <th>Nhận · Trả</th>
+                <th>Tổng tiền</th>
+                <th>Đã thu</th>
+                <th>Thanh toán</th>
+                <th>Đặt phòng</th>
+                <th>Biên lai</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty">Chưa có đơn trong Supabase Banla.</p>
+        </div>
+      </section>
+
+      <p class="helper-note"><strong>Lưu ý đối soát:</strong> Chỉ duyệt sau khi kiểm tra sao kê ngân hàng. Đơn đặt cọc vẫn còn khoản phải thu khi khách nhận phòng.</p>
+    </div>
+  </div>
+</div>
 </main><script src="banla-admin.js?v=3"></script></html>
