@@ -1,12 +1,13 @@
 /**
  * BANLA PRIORITY MODAL SDK (Plug & Play)
- * Giao diện MB Bank Priority (Đen Carbon - Bạc Titanium - Vàng Ánh Kim)
+ * Giao diện MBV / Priority (Đen Carbon - Bạc Titanium - Vàng Ánh Kim)
  * Bộ lọc >20 ngân hàng, VietQR động chuẩn cú pháp BANLA_{BOOKING_CODE}, mở Phiếu Dấu Đỏ & Fanpage 24/7
  */
 (function (window) {
   'use strict';
 
   const VN_BANKS = [
+    { code: 'MBV', name: 'MBV (Việt Nam Hiện Đại)', scheme: 'mbv://' },
     { code: 'MB', name: 'MB Bank', scheme: 'mbbank://' },
     { code: 'VCB', name: 'Vietcombank', scheme: 'vietcombank://' },
     { code: 'TCB', name: 'Techcombank', scheme: 'techcombank://' },
@@ -140,13 +141,16 @@
   function getSavedBankConfig() {
     try {
       const cfg = JSON.parse(localStorage.getItem('BANLA_SUPABASE_CONFIG') || '{}');
+      if (cfg.accountNo === '0352554863') {
+        return { bankId: 'MBV', accountNo: '76856868', accountName: 'CTY TNHH TAI MINH TECHNOLOGY' };
+      }
       return {
-        bankId: cfg.bankId || 'MB',
-        accountNo: cfg.accountNo || '0352554863',
-        accountName: cfg.accountName || 'BANLA BOUTIQUE HOTEL'
+        bankId: cfg.bankId || 'MBV',
+        accountNo: cfg.accountNo || '76856868',
+        accountName: cfg.accountName || 'CTY TNHH TAI MINH TECHNOLOGY'
       };
     } catch {
-      return { bankId: 'MB', accountNo: '0352554863', accountName: 'BANLA BOUTIQUE HOTEL' };
+      return { bankId: 'MBV', accountNo: '76856868', accountName: 'CTY TNHH TAI MINH TECHNOLOGY' };
     }
   }
 
@@ -212,9 +216,9 @@
     const rawCode = String(options.bookingId || 'BL9821').replace(/^#+/, '').toUpperCase();
     const bookingId = rawCode;
     const memo = options.memo || ('BANLA_' + rawCode);
-    const bankId = options.bankId || bankCfg.bankId || 'MB';
-    const accountNo = options.accountNo || bankCfg.accountNo || '0352554863';
-    const accountName = options.accountName || bankCfg.accountName || 'BANLA BOUTIQUE HOTEL';
+    const bankId = options.bankId || bankCfg.bankId || 'MBV';
+    const accountNo = options.accountNo || bankCfg.accountNo || '76856868';
+    const accountName = options.accountName || bankCfg.accountName || 'CTY TNHH TAI MINH TECHNOLOGY';
     const sessionId = options.sessionId || ('SESS_' + Date.now());
 
     const amount = Number(options.amount) || 1150000;
@@ -342,7 +346,7 @@
             </div>
 
             <div id="banlaBankSec" style="display:none;">
-              <input type="text" id="banlaSearchInput" oninput="BanlaPayment.searchBank(this.value)" placeholder="Gõ tên ngân hàng (MB, VCB, TCB, ACB...)" class="banla-input" style="margin-bottom:10px;">
+              <input type="text" id="banlaSearchInput" oninput="BanlaPayment.searchBank(this.value)" placeholder="Gõ tên ngân hàng (MBV, MB, VCB, TCB, ACB...)" class="banla-input" style="margin-bottom:10px;">
               <div id="banlaBankList" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;max-height:165px;overflow-y:auto;"></div>
             </div>
 
