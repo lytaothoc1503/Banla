@@ -16,15 +16,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --pine: #2a3f38;
-      --pine-dark: #192622;
-      --ember: #b8612e;
-      --ember-light: #fef4ee;
-      --brass: #d4af37;
-      --fog: #f2f5f6;
+      --fog: #eef2f3;
       --mist: #dfe6e8;
-      --ink: #192622;
-      --muted: #64748b;
+      --mist-deep: #c5d0d4;
+      --paper: #f4f7f8;
+      --white: #ffffff;
+      --ink: #1a2428;
+      --ink-soft: #3d4a50;
+      --muted: #5c6b72;
+      --ember: #b8612e;
+      --ember-deep: #8f4520;
+      --ember-light: #fdf3ec;
+      --brass: #c4894a;
+      --pine: #2a3f38;
+      --pine-dark: #1d2c27;
+      --pine-soft: #3d5a4f;
+      --line: rgba(26, 36, 40, 0.1);
       --card-bg: #ffffff;
       --success: #15803d;
       --success-bg: #f0fdf4;
@@ -34,22 +41,26 @@
       --danger-bg: #fef2f2;
       --blue: #1d4ed8;
       --blue-bg: #eff6ff;
+      --display: 'Fraunces', Georgia, serif;
+      --sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #f4f7f6;
-      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--fog);
+      font-family: var(--sans);
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
+    :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
 
     /* Overlay Đăng nhập Admin */
     #authOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(25, 38, 34, 0.88);
+      background: rgba(25, 38, 34, 0.86);
       backdrop-filter: blur(10px);
       z-index: 9999;
       display: flex;
@@ -58,22 +69,23 @@
       padding: 20px;
     }
     .auth-card {
-      background: #ffffff;
+      background: var(--white);
       width: 100%;
       max-width: 420px;
       border-radius: 14px;
       padding: 32px 28px;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--line);
       border-top: 4px solid var(--ember);
       text-align: center;
     }
     .auth-brand {
-      font-family: 'Fraunces', serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
       color: var(--pine);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .auth-desc {
       font-size: 13px;
@@ -83,80 +95,177 @@
     .auth-input {
       width: 100%;
       padding: 12px 14px;
-      border: 1.5px solid var(--mist);
+      border: 1.5px solid var(--mist-deep);
       border-radius: 8px;
       font-size: 15px;
       letter-spacing: 2px;
       text-align: center;
       margin-bottom: 16px;
       font-family: inherit;
+      background: var(--paper);
+      color: var(--ink);
     }
     .auth-input:focus {
       outline: none;
+      background: var(--white);
       border-color: var(--ember);
       box-shadow: 0 0 0 3px rgba(184, 97, 46, 0.15);
     }
     .auth-btn {
       width: 100%;
       padding: 12px;
-      background: var(--pine);
+      background: var(--ember);
       color: #fff;
       border: none;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.18s ease;
     }
-    .auth-btn:hover { background: var(--pine-dark); }
+    .auth-btn:hover { background: var(--ember-deep); }
     .auth-hint {
       font-size: 12px;
       color: var(--muted);
       margin-top: 14px;
     }
 
-    /* Container chính */
+    /* WDS App Shell (Artboard 03) */
     .admin-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 20px 18px 48px;
+      width: 100%;
+      min-height: 100vh;
+    }
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      background: var(--pine);
+      color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px 20px;
+    }
+    .sb-brand {
+      display: block;
+      text-decoration: none;
+      padding: 4px 10px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 16px;
+    }
+    .sb-logo {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: #fff;
+    }
+    .sb-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.64);
+      margin-top: 3px;
+    }
+    .sb-section {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.46);
+      padding: 8px 10px 6px;
+    }
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sb-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sb-item:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+    .sb-item.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--brass);
+    }
+    .sb-footer {
+      margin-top: auto;
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--pine-dark);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .sb-user {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .sb-sec {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 2px;
+    }
+    .topbar-badge {
+      display: inline-block;
+      margin-top: 9px;
+      background: rgba(74, 222, 128, 0.12);
+      color: #86efac;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid rgba(134, 239, 172, 0.28);
     }
 
-    /* Topbar */
+    /* Main WDS Page */
+    .admin-main {
+      padding: 24px 28px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
     .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       flex-wrap: wrap;
       gap: 14px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 16px 22px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
     .topbar-left {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .page-crumb {
+      font-size: 11.5px;
+      color: var(--muted);
     }
     .topbar-title {
-      font-family: 'Fraunces', serif;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--pine);
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.2;
     }
-    .topbar-badge {
-      background: var(--fog);
-      color: var(--pine);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 99px;
-      border: 1px solid var(--mist);
+    .page-sub {
+      font-size: 13px;
+      color: var(--muted);
     }
     .topbar-right {
       display: flex;
@@ -167,8 +276,8 @@
 
     .btn {
       padding: 8px 14px;
-      border-radius: 7px;
-      font-size: 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
@@ -176,54 +285,58 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       font-family: inherit;
       white-space: nowrap;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.98); }
     .btn-pine { background: var(--pine); color: #fff; }
     .btn-pine:hover { background: var(--pine-dark); }
     .btn-ember { background: var(--ember); color: #fff; }
-    .btn-ember:hover { background: #9c4f24; }
+    .btn-ember:hover { background: var(--ember-deep); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover { background: #166534; }
-    .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 5px; }
+    .btn-outline { background: var(--white); color: var(--ink); border-color: var(--mist-deep); }
+    .btn-outline:hover { background: var(--paper); border-color: var(--pine); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 6px; }
 
-    /* Stats Grid */
+    /* StatsWidget Row */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
     }
     .stat-card {
-      background: #ffffff;
-      border-radius: 11px;
-      padding: 16px 18px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      background: var(--white);
+      border-radius: 12px;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(26, 36, 40, 0.03);
+    }
+    .stat-card.highlight {
+      background: var(--ember-light);
+      border-color: rgba(184, 97, 46, 0.32);
     }
     .stat-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .stat-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.05em;
     }
+    .stat-card.highlight .stat-title { color: var(--ember-deep); }
     .stat-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--display);
       font-size: 24px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.18;
       margin-bottom: 4px;
       font-variant-numeric: tabular-nums;
     }
@@ -231,42 +344,52 @@
       font-size: 11.5px;
       color: var(--muted);
     }
+    .stat-card.highlight .stat-sub { color: var(--ember-deep); }
 
-    /* Table Card */
+    /* WDS Table Card */
     .table-card {
-      background: #ffffff;
+      background: var(--white);
       border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 10px rgba(26, 36, 40, 0.035);
       overflow: hidden;
     }
     .table-toolbar {
-      padding: 15px 18px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      background: var(--white);
     }
     .search-box {
       position: relative;
       flex: 1;
       min-width: 240px;
-      max-width: 380px;
+      max-width: 390px;
     }
     .search-input {
       width: 100%;
-      padding: 8px 12px 8px 34px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
+      padding: 9px 12px 9px 36px;
+      border: 1.5px solid var(--mist-deep);
+      border-radius: 8px;
       font-size: 13px;
       font-family: inherit;
+      background: var(--paper);
+      color: var(--ink);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .search-input:focus { outline: none; border-color: var(--ember); }
+    .search-input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--ember);
+      box-shadow: 0 0 0 3px rgba(184, 97, 46, 0.13);
+    }
     .search-icon {
       position: absolute;
-      left: 10px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
@@ -279,15 +402,16 @@
     }
     .filter-btn {
       padding: 6px 13px;
-      border-radius: 99px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      background: var(--fog);
-      color: var(--muted);
-      border: 1px solid var(--mist);
+      background: var(--paper);
+      color: var(--ink-soft);
+      border: 1px solid var(--mist-deep);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
+    .filter-btn:hover { border-color: var(--pine); color: var(--pine); }
     .filter-btn.active {
       background: var(--pine);
       color: #ffffff;
@@ -299,62 +423,62 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     table.data-table th {
-      background: #f8fafc;
-      color: #475569;
+      background: var(--paper);
+      color: var(--muted);
       font-weight: 700;
-      padding: 12px 14px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.06em;
     }
     table.data-table td {
       padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--line);
       vertical-align: middle;
     }
-    table.data-table tr:hover { background-color: #f8fafc; }
+    table.data-table tbody tr:hover { background-color: #fafcfd; }
 
-    /* Badges */
+    /* Badges (WDS Pill System) */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
     }
-    .badge-pending { background: var(--warning-bg); color: var(--warning); border: 1px solid #fde68a; }
-    .badge-confirmed { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
-    .badge-completed { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
-    .badge-cancelled { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .badge-pending { background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(180, 83, 9, 0.25); }
+    .badge-confirmed { background: var(--success-bg); color: var(--success); border: 1px solid rgba(21, 128, 61, 0.24); }
+    .badge-completed { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(29, 78, 216, 0.22); }
+    .badge-cancelled { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.22); }
 
-    .badge-paid { background: #ecfdf5; color: #047857; font-weight: 700; border: 1px solid #a7f3d0; }
-    .badge-unpaid { background: #fff7ed; color: #c2410c; font-weight: 600; border: 1px solid #ffedd5; }
-    .badge-refunded { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-paid { background: var(--success-bg); color: var(--success); font-weight: 700; border: 1px solid rgba(21, 128, 61, 0.25); }
+    .badge-unpaid { background: var(--ember-light); color: var(--ember-deep); font-weight: 600; border: 1px solid rgba(184, 97, 46, 0.28); }
+    .badge-refunded { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.22); }
 
     .pin-box {
-      background: #fef9c3;
-      color: #854d0e;
-      border: 1px solid #fde047;
-      padding: 3px 8px;
-      border-radius: 5px;
+      background: #fdf6ec;
+      color: #8c5a20;
+      border: 1px solid rgba(196, 137, 74, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
       font-weight: 700;
-      font-family: monospace;
-      font-size: 13.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
       letter-spacing: 1.5px;
       display: inline-block;
     }
     .pin-validity {
       font-size: 10.5px;
-      color: #64748b;
-      margin-top: 2px;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     .btn-action-group {
@@ -369,10 +493,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 13px 18px;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      font-size: 12.5px;
+      padding: 12px 18px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      font-size: 12px;
       color: var(--muted);
       flex-wrap: wrap;
       gap: 10px;
@@ -384,13 +508,15 @@
     }
     .page-btn {
       padding: 5px 11px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      border-radius: 5px;
+      border: 1px solid var(--mist-deep);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
+    .page-btn:hover:not(:disabled) { border-color: var(--pine); background: var(--fog); }
     .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .page-btn.active { background: var(--pine); color: #fff; border-color: var(--pine); }
 
@@ -399,7 +525,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(25, 38, 34, 0.68);
       backdrop-filter: blur(5px);
       z-index: 9998;
       align-items: center;
@@ -409,56 +535,73 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      background: #fff;
+      background: var(--white);
       width: 100%;
-      max-width: 520px;
-      border-radius: 12px;
+      max-width: 540px;
+      border-radius: 14px;
       padding: 22px 24px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--pine);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
       max-height: 92vh;
       overflow-y: auto;
     }
     .modal-card-wide {
       max-width: 1060px;
       background: #EAE6DF;
+      border-top-color: var(--ember);
     }
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
     }
     .modal-title {
-      font-family: 'Fraunces', serif;
+      font-family: var(--display);
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--pine);
     }
     .modal-close {
-      background: none;
-      border: none;
-      font-size: 22px;
+      background: var(--paper);
+      border: 1px solid var(--mist-deep);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      font-size: 19px;
       line-height: 1;
       cursor: pointer;
-      color: #64748b;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+    .modal-close:hover { background: var(--mist); color: var(--ink); }
     .form-group { margin-bottom: 12px; }
     .form-group label {
       display: block;
       font-size: 12px;
       font-weight: 600;
-      color: #475569;
+      color: var(--ink-soft);
       margin-bottom: 4px;
     }
     .form-control {
       width: 100%;
       padding: 8px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border: 1.5px solid var(--mist-deep);
+      border-radius: 8px;
       font-size: 13px;
       font-family: inherit;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--ember);
+      box-shadow: 0 0 0 3px rgba(184, 97, 46, 0.12);
     }
     .form-row-2 {
       display: grid;
@@ -477,19 +620,43 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #192622;
+      background: var(--pine-dark);
       color: #ffffff;
       padding: 12px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border-left: 3.5px solid var(--brass);
       font-size: 13px;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
       transform: translateY(100px);
       opacity: 0;
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10001;
     }
     #toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 1080px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 18px;
+      }
+      .sb-brand { border-bottom: 0; margin-bottom: 0; padding: 0; }
+      .sb-section, .sb-footer { display: none; }
+      .sb-nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .sb-item { padding: 6px 10px; }
+      .admin-main { padding: 18px 16px 36px; }
+    }
+    @media (max-width: 640px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, #toast { transition: none !important; animation: none !important; }
+    }
 
     /* Print mode cho Modal Preview Phiếu dấu đỏ */
     @media print {
@@ -505,6 +672,7 @@
         max-height: none !important;
         box-shadow: none !important;
         padding: 0 !important;
+        border: none !important;
         background: #fff !important;
       }
       #slipPreviewModal .modal-header,
@@ -522,7 +690,7 @@
     <div class="auth-card">
       <div class="auth-brand">BANLA</div>
       <p style="font-size: 11px; letter-spacing: 1.5px; color: var(--ember); font-weight: 700; margin-bottom: 8px;">BOUTIQUE HOTEL · ĐÀ LẠT</p>
-      <p class="auth-desc">Hệ thống Quản trị, Đối soát VietQR & Cấp khóa Smart-Lock</p>
+      <p class="auth-desc">Hệ thống Quản trị, Đối soát VietQR &amp; Cấp khóa Smart-Lock</p>
       <form id="authForm">
         <input type="password" id="authPin" class="auth-input" placeholder="Nhập mã quản trị (ADMIN_KEY)" autofocus required autocomplete="off">
         <button type="submit" class="auth-btn">Đăng Nhập Quản Trị</button>
@@ -531,132 +699,155 @@
     </div>
   </div>
 
-  <!-- Giao diện Chính Admin -->
+  <!-- Giao diện Chính Admin (WDS App Shell) -->
   <div class="admin-container" id="adminApp" style="display: none;">
-    <header class="topbar">
-      <div class="topbar-left">
-        <a href="index.html" style="text-decoration:none;"><div class="topbar-title">BANLA · Quản Trị & Đối Soát</div></a>
-        <span class="topbar-badge" id="dbModeBadge">● Schema: banla (Ready)</span>
-      </div>
-      <div class="topbar-right">
-        <button type="button" class="btn btn-pine" id="btnNewBooking">+ Tạo đơn mới</button>
-        <button type="button" class="btn btn-outline" id="btnConfigDb">Cấu hình Supabase / VietQR</button>
-        <button type="button" class="btn btn-outline" id="btnRefresh">Làm mới</button>
-        <a href="https://www.facebook.com/Banlaboutiquedalat/" target="_blank" rel="noopener" class="btn btn-outline" style="color: #1877F2;">Fanpage 24/7</a>
-        <button type="button" class="btn btn-outline" id="btnLogout" style="color: var(--danger);">Đăng xuất</button>
-      </div>
-    </header>
-
-    <!-- Thẻ Thống Kê Tài Chính & Đối Soát -->
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-header"><span class="stat-title">Doanh Thu Gross (Đã thu)</span></div>
-        <div class="stat-val" id="statGross">0 đ</div>
-        <div class="stat-sub">Tổng thanh toán VietQR & tiền cọc</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header"><span class="stat-title">Phí Cổng / Đối Soát (1.5%)</span></div>
-        <div class="stat-val" id="statFee" style="color: var(--danger);">0 đ</div>
-        <div class="stat-sub">Chi phí xử lý giao dịch trực tuyến</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header"><span class="stat-title">Doanh Thu Net (Thực Nhận)</span></div>
-        <div class="stat-val" id="statNet" style="color: var(--success);">0 đ</div>
-        <div class="stat-sub">Thực nhận về tài khoản Banla</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header"><span class="stat-title">Tổng Đơn Đặt Phòng</span></div>
-        <div class="stat-val" id="statBookings">0</div>
-        <div class="stat-sub" id="statBookingSub">0 chờ thanh toán · 0 đã duyệt</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header"><span class="stat-title">Smart-Lock PIN (6 số)</span></div>
-        <div class="stat-val" id="statPins" style="color: var(--ember);">0</div>
-        <div class="stat-sub">Mã khóa phòng đang kích hoạt</div>
-      </div>
-    </section>
-
-    <!-- Bảng Danh Sách Đặt Phòng & Đối Soát -->
-    <section class="table-card">
-      <div class="table-toolbar">
-        <div class="search-box">
-          <svg class="search-icon" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo mã đơn, tên khách, SĐT, hạng phòng...">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <a href="index.html" class="sb-brand">
+          <div class="sb-logo">BANLA</div>
+          <div class="sb-sub">Boutique Hotel · Đà Lạt</div>
+        </a>
+        <div class="sb-section">Vận hành</div>
+        <nav class="sb-nav" aria-label="Điều hướng quản trị">
+          <a href="#sectionBookings" class="sb-item active"><span>Đơn đặt phòng &amp; VietQR</span></a>
+          <a href="#cardPaymentsCard" class="sb-item"><span>Thanh toán thẻ (PayPal / OnePay)</span></a>
+          <a href="index.html" class="sb-item"><span>Trang chủ khách sạn</span></a>
+          <a href="https://www.facebook.com/Banlaboutiquedalat/" target="_blank" rel="noopener" class="sb-item"><span>Fanpage hỗ trợ 24/7</span></a>
+        </nav>
+        <div class="sb-footer">
+          <div class="sb-user">Lễ tân Banla · Admin</div>
+          <div class="sb-sec">Đối soát VietQR &amp; Smart-Lock PIN</div>
+          <span class="topbar-badge" id="dbModeBadge">● Schema: banla (Ready)</span>
         </div>
+      </aside>
 
-        <div class="filters-group" id="filterGroup">
-          <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
-          <button type="button" class="filter-btn" data-filter="pending_pay">Chờ thanh toán</button>
-          <button type="button" class="filter-btn" data-filter="paid">Đã thanh toán</button>
-          <button type="button" class="filter-btn" data-filter="confirmed">Đã duyệt</button>
-          <button type="button" class="filter-btn" data-filter="refunded_cancelled">Hoàn tiền / Đã hủy</button>
-        </div>
-      </div>
+      <main class="admin-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="page-crumb">Banla Admin / Quản trị lưu trú / Đối soát VietQR</div>
+            <div class="topbar-title">Đơn đặt phòng &amp; Đối soát VietQR</div>
+            <div class="page-sub">Quản lý đặt phòng, kiểm tra sao kê VietQR, phát hành phiếu dấu đỏ A4 và cấp mã Smart-Lock PIN 6 số.</div>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-outline" id="btnRefresh">↻ Làm mới</button>
+            <button type="button" class="btn btn-outline" id="btnConfigDb">Cấu hình Supabase / VietQR</button>
+            <button type="button" class="btn btn-ember" id="btnNewBooking">+ Tạo đơn mới</button>
+            <button type="button" class="btn btn-outline" id="btnLogout" style="color: var(--danger); border-color: rgba(185, 28, 28, 0.28);">Đăng xuất</button>
+          </div>
+        </header>
 
-      <div class="table-responsive">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Mã Booking</th>
-              <th>Khách hàng</th>
-              <th>Hạng phòng</th>
-              <th>Thời gian lưu trú</th>
-              <th>Tổng tiền & Thanh toán</th>
-              <th>Smart-Lock PIN (6 số) & Hiệu lực</th>
-              <th>Trạng thái</th>
-              <th style="text-align: right;">Thao tác Đối soát & Xuất phiếu</th>
-            </tr>
-          </thead>
-          <tbody id="bookingsTableBody">
-            <tr>
-              <td colspan="8" style="text-align: center; padding: 36px; color: var(--muted);">Đang tải dữ liệu đặt phòng...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <!-- Thẻ Thống Kê Tài Chính & Đối Soát -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header"><span class="stat-title">Doanh Thu Gross (Đã thu)</span></div>
+            <div class="stat-val" id="statGross">0 đ</div>
+            <div class="stat-sub">Tổng thanh toán VietQR &amp; tiền cọc</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header"><span class="stat-title">Phí Cổng / Đối Soát (1.5%)</span></div>
+            <div class="stat-val" id="statFee" style="color: var(--danger);">0 đ</div>
+            <div class="stat-sub">Chi phí xử lý giao dịch trực tuyến</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header"><span class="stat-title">Doanh Thu Net (Thực Nhận)</span></div>
+            <div class="stat-val" id="statNet" style="color: var(--success);">0 đ</div>
+            <div class="stat-sub">Thực nhận về tài khoản Banla</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header"><span class="stat-title">Tổng Đơn Đặt Phòng</span></div>
+            <div class="stat-val" id="statBookings">0</div>
+            <div class="stat-sub" id="statBookingSub">0 chờ thanh toán · 0 đã duyệt</div>
+          </div>
+          <div class="stat-card highlight">
+            <div class="stat-header"><span class="stat-title">Smart-Lock PIN (6 số)</span></div>
+            <div class="stat-val" id="statPins" style="color: var(--ember-deep);">0</div>
+            <div class="stat-sub">Mã khóa phòng đang kích hoạt</div>
+          </div>
+        </section>
 
-      <!-- Thanh Phân Trang (Pagination) -->
-      <div class="pagination-bar">
-        <div id="pageInfoText">Hiển thị 0 - 0 trên tổng 0 đơn</div>
-        <div class="page-controls">
-          <label for="pageSizeSelect" style="font-size:12px;">Số dòng:</label>
-          <select id="pageSizeSelect" class="form-control" style="width:auto;padding:4px 8px;font-size:12px;">
-            <option value="5">5 / trang</option>
-            <option value="10" selected>10 / trang</option>
-            <option value="20">20 / trang</option>
-          </select>
-          <button type="button" class="page-btn" id="btnPrevPage">‹ Trước</button>
-          <span id="pageNumberIndicator" style="font-weight:700;color:var(--pine);padding:0 6px;">Trang 1/1</span>
-          <button type="button" class="page-btn" id="btnNextPage">Sau ›</button>
-        </div>
-      </div>
-    </section>
+        <!-- Bảng Danh Sách Đặt Phòng & Đối Soát -->
+        <section class="table-card" id="sectionBookings">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg class="search-icon" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+              <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo mã đơn, tên khách, SĐT, hạng phòng...">
+            </div>
 
-    <section class="table-card" id="cardPaymentsCard">
-      <div class="table-toolbar">
-        <div>
-          <strong>Thanh toán thẻ (PayPal / OnePay)</strong>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Chỉ chủ cửa hàng xem được sau khi đăng nhập. Không có số thẻ, ngày hết hạn hay CVV.</div>
-        </div>
-      </div>
-      <div class="table-responsive">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Thời gian</th>
-              <th>Mã đơn</th>
-              <th>Cổng</th>
-              <th>Số tiền</th>
-              <th>Trạng thái</th>
-              <th>Mã giao dịch cổng</th>
-            </tr>
-          </thead>
-          <tbody id="cardPaymentsBody">
-            <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Chưa có giao dịch thẻ.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+            <div class="filters-group" id="filterGroup">
+              <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
+              <button type="button" class="filter-btn" data-filter="pending_pay">Chờ thanh toán</button>
+              <button type="button" class="filter-btn" data-filter="paid">Đã thanh toán</button>
+              <button type="button" class="filter-btn" data-filter="confirmed">Đã duyệt</button>
+              <button type="button" class="filter-btn" data-filter="refunded_cancelled">Hoàn tiền / Đã hủy</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã Booking</th>
+                  <th>Khách hàng</th>
+                  <th>Hạng phòng</th>
+                  <th>Thời gian lưu trú</th>
+                  <th>Tổng tiền &amp; Thanh toán</th>
+                  <th>Smart-Lock PIN (6 số) &amp; Hiệu lực</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align: right;">Thao tác Đối soát &amp; Xuất phiếu</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: 36px; color: var(--muted);">Đang tải dữ liệu đặt phòng...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Thanh Phân Trang (Pagination) -->
+          <div class="pagination-bar">
+            <div id="pageInfoText">Hiển thị 0 - 0 trên tổng 0 đơn</div>
+            <div class="page-controls">
+              <label for="pageSizeSelect" style="font-size:12px;">Số dòng:</label>
+              <select id="pageSizeSelect" class="form-control" style="width:auto;padding:4px 8px;font-size:12px;">
+                <option value="5">5 / trang</option>
+                <option value="10" selected>10 / trang</option>
+                <option value="20">20 / trang</option>
+              </select>
+              <button type="button" class="page-btn" id="btnPrevPage">‹ Trước</button>
+              <span id="pageNumberIndicator" style="font-weight:700;color:var(--pine);padding:0 6px;">Trang 1/1</span>
+              <button type="button" class="page-btn" id="btnNextPage">Sau ›</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-card" id="cardPaymentsCard">
+          <div class="table-toolbar">
+            <div>
+              <strong>Thanh toán thẻ (PayPal / OnePay)</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">Chỉ chủ cửa hàng xem được sau khi đăng nhập. Không có số thẻ, ngày hết hạn hay CVV.</div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Mã đơn</th>
+                  <th>Cổng</th>
+                  <th>Số tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Mã giao dịch cổng</th>
+                </tr>
+              </thead>
+              <tbody id="cardPaymentsBody">
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Chưa có giao dịch thẻ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
   <!-- 1. Modal VietQR Động cho từng Booking -->
