@@ -155,7 +155,7 @@ test('Lễ tân AI client: khởi tạo khung chat và không dùng câu trả l
   assert.ok(!script.includes('generateLocalConciergeReply'), 'Không dùng tri thức tĩnh làm câu trả lời dự phòng');
 });
 
-test('Server-side Booking (D11) & Payment Session (D16): tự động tính giá phòng, cọc 50% / giảm 10% và STK 0352554863', async () => {
+test('Server-side Booking (D11) & Payment Session (D16): tự động tính giá phòng, cọc 50% / giảm 10% và STK MBV 76856868', async () => {
   const resBooking = await fetch(`${base}/api/booking`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -189,6 +189,9 @@ test('Server-side Booking (D11) & Payment Session (D16): tự động tính giá
   });
   assert.strictEqual(resSession.status, 201);
   const sessionJson = await resSession.json();
-  assert.strictEqual(sessionJson.bankDetails.accountNumber, '0352554863');
+  assert.strictEqual(sessionJson.bankDetails.bankCode, 'MBV');
+  assert.strictEqual(sessionJson.bankDetails.accountNumber, '76856868');
+  assert.strictEqual(sessionJson.bankDetails.accountName, 'CTY TNHH TAI MINH TECHNOLOGY');
+  assert.ok(sessionJson.vietQrUrl.includes('/image/MBV-76856868-'));
   assert.strictEqual(sessionJson.memo, 'BANLA_BL9821');
 });

@@ -1,6 +1,6 @@
 // Banla Service Worker — network-first cho tài nguyên cùng domain, cache làm dự phòng khi offline.
 // Đổi CACHE mỗi khi muốn xoá sạch cache cũ trên máy khách.
-const CACHE = 'banla-v7';
+const CACHE = 'banla-v8';
 const ASSETS = [
   './',
   './index.html',

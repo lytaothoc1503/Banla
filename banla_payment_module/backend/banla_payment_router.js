@@ -114,9 +114,11 @@ async function handleCreateSession(req, res) {
     const sessionId = `SESS_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const memo = `BANLA_${cleanBookingId}`;
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 phút
-    const accountNumber = process.env.BANLA_BANK_ACCOUNT || '0352554863';
+    const bankCode = process.env.BANLA_BANK_CODE || 'MBV';
+    const accountNumber = process.env.BANLA_BANK_ACCOUNT || '76856868';
+    const accountName = process.env.BANLA_BANK_ACCOUNT_NAME || 'CTY TNHH TAI MINH TECHNOLOGY';
 
-    const vietQrUrl = `https://img.vietqr.io/image/MB-${accountNumber}-compact2.png?amount=${grossAmount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent('BANLA BOUTIQUE HOTEL')}`;
+    const vietQrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bankCode)}-${encodeURIComponent(accountNumber)}-compact2.png?amount=${grossAmount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(accountName)}`;
 
     const sessionData = {
       id: sessionId,
@@ -136,10 +138,10 @@ async function handleCreateSession(req, res) {
       lockStatus: 'LOCKED',
       expiresAt: expiresAt.toISOString(),
       bankDetails: {
-        bankName: 'MB Bank Priority',
-        bankCode: 'MB',
+        bankName: 'MBV',
+        bankCode,
         accountNumber,
-        accountName: 'BANLA BOUTIQUE HOTEL'
+        accountName
       }
     };
 

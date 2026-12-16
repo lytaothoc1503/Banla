@@ -860,8 +860,8 @@
       <div style="background:#FAF7F2;border:1.5px solid #D4AF37;border-radius:10px;padding:14px;margin-bottom:14px;">
         <img id="qrModalImg" src="" alt="VietQR Banla" style="width:100%;max-width:250px;height:auto;border-radius:8px;display:block;margin:0 auto 10px;background:#fff;padding:6px;">
         <div style="font-size:13px;color:var(--ink);line-height:1.6;">
-          <div>Ngân hàng: <strong id="qrBankName">MB Bank</strong> · STK: <strong id="qrAccountNo" style="color:var(--ember);">0352554863</strong></div>
-          <div>Chủ TK: <strong id="qrAccountHolder">BANLA BOUTIQUE HOTEL</strong></div>
+          <div>Ngân hàng: <strong id="qrBankName">MBV</strong> · STK: <strong id="qrAccountNo" style="color:var(--ember);">76856868</strong></div>
+          <div>Chủ TK: <strong id="qrAccountHolder">CTY TNHH TAI MINH TECHNOLOGY</strong></div>
           <div>Số tiền: <strong id="qrAmountText" style="color:var(--success);font-size:15px;">0 đ</strong></div>
           <div>Nội dung CK: <strong id="qrMemoText" style="background:#fef3c7;padding:2px 8px;border-radius:4px;font-family:monospace;color:#92400e;">BANLA_BL0000</strong></div>
         </div>
@@ -1013,16 +1013,16 @@
         <div class="form-row-2">
           <div class="form-group">
             <label>Mã Ngân hàng VietQR (BANK_ID):</label>
-            <input type="text" id="cfgBankId" class="form-control" value="MB" placeholder="MB, VCB, TCB, ACB...">
+            <input type="text" id="cfgBankId" class="form-control" value="MBV" placeholder="MBV, MB, VCB, TCB, ACB...">
           </div>
           <div class="form-group">
             <label>Số tài khoản (ACCOUNT_NO):</label>
-            <input type="text" id="cfgAccountNo" class="form-control" value="0352554863">
+            <input type="text" id="cfgAccountNo" class="form-control" value="76856868">
           </div>
         </div>
         <div class="form-group">
           <label>Tên chủ tài khoản:</label>
-          <input type="text" id="cfgAccountName" class="form-control" value="BANLA BOUTIQUE HOTEL">
+          <input type="text" id="cfgAccountName" class="form-control" value="CTY TNHH TAI MINH TECHNOLOGY">
         </div>
         <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
           * Không chạy bản <code>supabase_schema.sql</code> cũ (policy mở cho anon). Database đang có dữ liệu thì chỉ chạy <code>supabase/sql/20261116_banla_lock_anon_dml.sql</code>. Sau lệnh đó, trang này không còn đọc/sửa/xóa đơn bằng anon key; danh sách trên trình duyệt và API Express vẫn dùng được. Chưa chuyển admin sang schema v2.
@@ -1148,15 +1148,24 @@
       function getConfig() {
         try {
           const parsed = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) || '{}');
+          if (parsed.accountNo === '0352554863') {
+            return {
+              url: parsed.url || '',
+              anonKey: parsed.anonKey || '',
+              bankId: 'MBV',
+              accountNo: '76856868',
+              accountName: 'CTY TNHH TAI MINH TECHNOLOGY'
+            };
+          }
           return {
             url: parsed.url || '',
             anonKey: parsed.anonKey || '',
-            bankId: parsed.bankId || 'MB',
-            accountNo: parsed.accountNo || '0352554863',
-            accountName: parsed.accountName || 'BANLA BOUTIQUE HOTEL'
+            bankId: parsed.bankId || 'MBV',
+            accountNo: parsed.accountNo || '76856868',
+            accountName: parsed.accountName || 'CTY TNHH TAI MINH TECHNOLOGY'
           };
         } catch {
-          return { url: '', anonKey: '', bankId: 'MB', accountNo: '0352554863', accountName: 'BANLA BOUTIQUE HOTEL' };
+          return { url: '', anonKey: '', bankId: 'MBV', accountNo: '76856868', accountName: 'CTY TNHH TAI MINH TECHNOLOGY' };
         }
       }
 
@@ -1505,7 +1514,7 @@
                 booking_id: target.id,
                 reference_code: `BANLA_${target.booking_code}`,
                 amount_paid: target.paid_amount,
-                bank_code: cfg.bankId || 'MB',
+                bank_code: cfg.bankId || 'MBV',
                 status: 'completed'
               });
             } else {
@@ -1513,7 +1522,7 @@
                 p_id: target.id,
                 p_pin: newPin,
                 p_mark_paid: true,
-                p_bank_code: cfg.bankId || 'MB'
+                p_bank_code: cfg.bankId || 'MBV'
               });
             }
           } catch (e) {
@@ -1553,17 +1562,17 @@
         activeQrBookingId = b.id;
 
         const cfg = getConfig();
-        const bankId = encodeURIComponent(cfg.bankId || 'MB');
-        const accNo = encodeURIComponent(cfg.accountNo || '0352554863');
+        const bankId = encodeURIComponent(cfg.bankId || 'MBV');
+        const accNo = encodeURIComponent(cfg.accountNo || '76856868');
         const amount = Math.round(Number(b.total_amount) || 0);
         const memo = `BANLA_${b.booking_code}`;
-        const qrUrl = `https://img.vietqr.io/image/${bankId}-${accNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(cfg.accountName || 'BANLA BOUTIQUE HOTEL')}`;
+        const qrUrl = `https://img.vietqr.io/image/${bankId}-${accNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(cfg.accountName || 'CTY TNHH TAI MINH TECHNOLOGY')}`;
 
         document.getElementById('qrModalTitle').textContent = `VietQR Thanh Toán Đơn #${b.booking_code}`;
         document.getElementById('qrModalImg').src = qrUrl;
-        document.getElementById('qrBankName').textContent = cfg.bankId || 'MB';
-        document.getElementById('qrAccountNo').textContent = cfg.accountNo || '0352554863';
-        document.getElementById('qrAccountHolder').textContent = cfg.accountName || 'BANLA BOUTIQUE HOTEL';
+        document.getElementById('qrBankName').textContent = cfg.bankId || 'MBV';
+        document.getElementById('qrAccountNo').textContent = cfg.accountNo || '76856868';
+        document.getElementById('qrAccountHolder').textContent = cfg.accountName || 'CTY TNHH TAI MINH TECHNOLOGY';
         document.getElementById('qrAmountText').textContent = vnd(amount);
         document.getElementById('qrMemoText').textContent = memo;
 
@@ -1910,9 +1919,9 @@ Hotline 24/7: 0296.9996.999 - 0352554863`;
         const cfg = {
           url: document.getElementById('cfgSbUrl').value.trim(),
           anonKey: document.getElementById('cfgSbKey').value.trim(),
-          bankId: document.getElementById('cfgBankId').value.trim() || 'MB',
-          accountNo: document.getElementById('cfgAccountNo').value.trim() || '0352554863',
-          accountName: document.getElementById('cfgAccountName').value.trim() || 'BANLA BOUTIQUE HOTEL'
+          bankId: document.getElementById('cfgBankId').value.trim() || 'MBV',
+          accountNo: document.getElementById('cfgAccountNo').value.trim() || '76856868',
+          accountName: document.getElementById('cfgAccountName').value.trim() || 'CTY TNHH TAI MINH TECHNOLOGY'
         };
         localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cfg));
         document.getElementById('configModal').classList.remove('open');
